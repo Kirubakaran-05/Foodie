@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu - Foodie</title>
+  <link rel="stylesheet" href="style.css" />
+ 
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Foodie</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="menu-section">
+    <h2>Menu - Dragon Bowl</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="images/noodles.jpg" alt="Hakka Noodles" width="300" height="200">
+        <h4>Hakka Noodles</h4>
+        <p>₹100</p>
+        <button class="add-to-cart" data-name="Hakka Noodles" data-price="100">Add to Cart</button>
+      </div>
+      <div class="menu-card">
+        <img src="images/springroll.jpg" alt="Spring Roll">
+        <h4>Spring Roll</h4>
+        <p>₹60</p>
+        <button class="add-to-cart" data-name="Spring Roll" data-price="80">Add to Cart</button>
+      </div>
+      <div class="menu-card">
+        <img src="images/chowmein.jpg" alt="Chow Mein">
+        <h4>Chow Mein</h4>
+        <p>₹90</p>
+        <button class="add-to-cart" data-name="Chow Mein" data-price="90">Add to Cart</button>
+      </div>
+      <div class="menu-card">
+        <img src="images/manchurian.jpg" alt="Manchurian">
+        <h4>Manchurian</h4>
+        <p>₹110</p>
+        <button class="add-to-cart" data-name="Manchurian" data-price="110">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Foodie. All rights reserved.</p>
+  </footer>
+  <script>
+  // Select all buttons with class 'add-to-cart'
+  document.querySelectorAll('.add-to-cart').forEach(button => {
+    button.addEventListener('click', () => {
+      const name = button.getAttribute('data-name');
+      const price = parseFloat(button.getAttribute('data-price'));
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({ name, price });
+      localStorage.setItem('cart', JSON.stringify(cart));
+
+      alert(name + ' added to cart!');
+    });
+  });
+</script>
+</body>
+</html>

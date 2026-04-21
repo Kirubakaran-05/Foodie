@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart - Foodie</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Foodie</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+ 
+  <header>
+    <h1>Your Cart</h1>
+  </header>
+
+  <section id="cart-items"></section>
+  <div align="right">
+  <h3>Total: ₹<span id="total">0</span></h3>
+</div><br>
+  
+  <script>
+  function loadCart() {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let cartItemsContainer = document.getElementById('cart-items');
+    let total = 0;
+    cartItemsContainer.innerHTML = '';
+
+    // Group items by name and count quantity
+    let itemMap = {};
+
+    cart.forEach(item => {
+      if (itemMap[item.name]) {
+        itemMap[item.name].quantity += 1;
+      } else {
+        itemMap[item.name] = {
+          price: item.price,
+          quantity: 1
+        };
+      }
+    });
+
+    Object.entries(itemMap).forEach(([name, data]) => {
+      total += data.price * data.quantity;
+
+      const itemDiv = document.createElement('div');
+      itemDiv.className = 'cart-item';
+
+      itemDiv.innerHTML = `
+    	  <div class="cart-item-left">
+    	    <span class="cart-item-title">${name}</span><br>
+    	    <span class="cart-item-qty">
+    	      Quantity:
+    	      <button class="qty-btn" onclick="decreaseQuantity('${name}')">−</button>
+    	      ${data.quantity}
+    	      <button class="qty-btn" onclick="increaseQuantity('${name}', ${data.price})">+</button>
+    	    </span>
+    	  </div>
+    	  <div class="cart-item-right">
+    	    <span class="cart-item-price">₹${data.price * data.quantity}</span>
+    	    <button onclick="removeItem('${name}')">Remove</button>
+    	  </div>
+    	`;
+
+
+      cartItemsContainer.appendChild(itemDiv);
+    });
+
+    document.getElementById('total').textContent = total;
+  }
+
+  function increaseQuantity(name, price) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.push({ name, price }); // Add one more item
+    localStorage.setItem('cart', JSON.stringify(cart));
+    loadCart();
+  }
+
+  function decreaseQuantity(name) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    let index = cart.findIndex(item => item.name === name);
+    if (index !== -1) {
+      cart.splice(index, 1); // Remove one instance
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+    loadCart();
+  }
+
+  function removeItem(name) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart = cart.filter(item => item.name !== name);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    loadCart();
+  }
+
+  // Initial load
+  loadCart();
+</script>
+
+
+ <div align="right">
+
+<a href="checkout.html" class="btn">Proceed to Checkout</a>
+ </div>
+
+  <footer>
+    <p>&copy; 2025 Foodie. All rights reserved.</p>
+  </footer>
+</body>
+</html>
